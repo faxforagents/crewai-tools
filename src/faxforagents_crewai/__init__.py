@@ -7,6 +7,7 @@ from faxforagents_crewai.tool import (
     GetFaxBalanceTool,
     GetFaxCapabilitiesTool,
     GetFaxDocumentTool,
+    GetFaxReceiptTool,
     GetFaxStatusTool,
     GetGuideTool,
     GetReviewStatusTool,
@@ -28,6 +29,7 @@ __all__ = [
     "QuoteFaxTool",
     "SendApprovedFaxTool",
     "GetFaxStatusTool",
+    "GetFaxReceiptTool",
     "ListFaxesTool",
     "GetFaxBalanceTool",
     "CancelFaxTool",
@@ -39,4 +41,4 @@ __all__ = [
     "ReadInboundFaxTool",
     "ExtractFaxDataTool",
 ]
-__version__ = "0.2.0"
+__version__ = "0.3.0"

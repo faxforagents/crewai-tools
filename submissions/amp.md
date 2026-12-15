@@ -3,7 +3,7 @@
 Prepared on 2026-11-04. Nothing has been published.
 
 The product is Fax for Agents. The requested scaffold name was `faxforagents`.
-The distribution is `faxforagents-crewai`, version `0.2.0`.
+The distribution is `faxforagents-crewai`, version `0.3.0`.
 Python imports use `faxforagents_crewai`.
 The planned source repository is `https://github.com/faxforagents/crewai-tools`.
 
