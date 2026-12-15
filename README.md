@@ -25,20 +25,20 @@
 
   <a href="https://www.python.org"><img src="https://img.shields.io/badge/python-3.10%20to%203.13-3776ab" alt="Python 3.10 to 3.13"></a>
 
-  <a href="https://docs.crewai.com/en/learn/create-custom-tools"><img src="https://img.shields.io/badge/CrewAI-17%20tools-6b4fbb" alt="17 CrewAI tools"></a>
+  <a href="https://docs.crewai.com/en/learn/create-custom-tools"><img src="https://img.shields.io/badge/CrewAI-18%20tools-6b4fbb" alt="18 CrewAI tools"></a>
 </p>
 
-Use 17 CrewAI tools through the [Fax for Agents Python SDK](https://github.com/faxforagents/sdk-python).
+Use 18 CrewAI tools through the [Fax for Agents Python SDK](https://github.com/faxforagents/sdk-python).
 Fax for Agents is made by JSB Holdings LLC.
-This package is prepared for CrewAI AMP. It has not been published.
-
-Until it is published, install it from this repository.
+This README describes version 0.3.0.
+[PyPI](https://pypi.org/project/faxforagents-crewai/) had version 0.2.0 on 2026-12-15, with 17 tools.
 
 ```bash
-pip install "git+https://github.com/faxforagents/crewai-tools"
+pip install faxforagents-crewai
 ```
 
-The package `faxforagents-crewai` is not on PyPI yet. It is not in the CrewAI tool registry either, so `crewai tool install` does not find it.
+The package is not in the CrewAI tool registry, so `crewai tool install` does not find it.
+It is prepared for CrewAI AMP, where it has not been published.
 
 To work on the package, install the local checkout.
 
@@ -130,6 +130,7 @@ All classes are exported from `faxforagents_crewai` and defined in `faxforagents
 | `quote_fax` | `QuoteFaxTool` | `quotes.create` |
 | `send_approved_fax` | `SendApprovedFaxTool` | `faxes.create` |
 | `get_fax_status` | `GetFaxStatusTool` | `faxes.get`, `faxes.list_attempts` |
+| `get_fax_receipt` | `GetFaxReceiptTool` | `faxes.get_receipt` |
 | `list_faxes` | `ListFaxesTool` | `faxes.list` |
 | `get_fax_balance` | `GetFaxBalanceTool` | `billing.balance` |
 | `cancel_fax` | `CancelFaxTool` | `faxes.cancel` |
@@ -141,12 +142,18 @@ All classes are exported from `faxforagents_crewai` and defined in `faxforagents
 | `read_inbound_fax` | `ReadInboundFaxTool` | `inbox.get` |
 | `extract_fax_data` | `ExtractFaxDataTool` | `extractions.create` |
 
-The [hosted MCP server](https://faxforagents.com/mcp/) lists the same 17 tools at API 1.20.3.
-Its annotations mark `send_approved_fax` and `cancel_fax` as destructive.
+The [hosted MCP server](https://faxforagents.com/mcp/) lists the same 18 tools at API 1.24.24.
+Its annotations mark `send_approved_fax`, `cancel_fax` and `request_card_payment` as destructive.
 CrewAI tools carry no annotation field, so the shipped `tool-definitions.json` keeps them for hosts that read it.
 
 `quote_fax` takes `quality`, `sender_name`, `from_number` and `delete_after_send`.
 `list_faxes` takes `idempotency_key` as a filter that finds the send made with that key.
+It also takes `created_after` and `created_before`, ISO 8601 times sent to the API as typed.
+
+Every `*_micro` amount in `data` has a `*_usd` twin right after it, the exact dollar amount as a string.
+`amount_micro: 39000` comes with `amount_usd: "0.039"`, as from the hosted server since API 1.24.24.
+With a test key, `get_fax_balance` returns `top_up_url` as null, since test credit cannot be bought.
+`get_fax_receipt` answers `conflict` until the fax has ended. A receipt of a fax paid by card leaves out the card and the payer's address.
 Every SDK version this package accepts has those arguments and the two card calls.
 If an older SDK is installed anyway, the tool answers `sdk_upgrade_required` and sends no request.
 
