@@ -53,7 +53,7 @@ submissions/amp.md
 
 ## Setup
 
-Use Python 3.10 to 3.13, Git, and uv 0.5.0 or later.
+Use Python 3.11.5 to 3.13, Git, and uv 0.5.0 or later.
 Run `uv sync` from this checkout.
 The declared dependencies include bounded versions of `crewai`, `crewai-tools`, `faxforagents`, and `pydantic`.
 CrewAI and crewai-tools are constrained to `>=1.15.35,<1.16`.

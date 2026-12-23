@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Python 3.10 is no longer supported, nor 3.11 before 3.11.5. `requires-python` is `>=3.11.5,<3.14`. Python
+  3.10 reached end of life in October 2026. The security fixes in Pillow 13 and filelock 4.3 need Python
+  3.11, and those in soupsieve 3.0.2 need 3.11.5.
+- The lock no longer keeps older Pillow, filelock and soupsieve for older Pythons. CI tests 3.11 and 3.13.
+
 ## 0.3.0, 2026-12-15
 
 The package has the 18 tools of the hosted MCP server at API 1.24.24. It had 17.
