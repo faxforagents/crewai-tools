@@ -23,7 +23,7 @@
 
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-1f6feb" alt="MIT licence"></a>
 
-  <a href="https://www.python.org"><img src="https://img.shields.io/badge/python-3.10%20to%203.13-3776ab" alt="Python 3.10 to 3.13"></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/badge/python-3.11%20to%203.13-3776ab" alt="Python 3.11 to 3.13"></a>
 
   <a href="https://docs.crewai.com/en/learn/create-custom-tools"><img src="https://img.shields.io/badge/CrewAI-18%20tools-6b4fbb" alt="18 CrewAI tools"></a>
 </p>
@@ -46,7 +46,8 @@ To work on the package, install the local checkout.
 uv sync
 ```
 
-Python 3.10 to 3.13 is supported by the declared CrewAI dependencies.
+Python 3.11.5 to 3.13 is supported. Python 3.10 reached end of life in October 2026. The security fixes in
+Pillow 13 and filelock 4.3 need Python 3.11, and those in soupsieve 3.0.2 need 3.11.5.
 The tools use `crewai.tools.BaseTool`, Pydantic input models, and synchronous or asynchronous SDK clients.
 The distribution is `faxforagents-crewai`. The import is `faxforagents_crewai`.
 The name `faxforagents` already belongs to the required SDK distribution.
@@ -226,7 +227,7 @@ uv run mypy --python-version 3.12 src
 uv build
 ```
 
-CI runs these checks with Python 3.10 and 3.13 on every push to main and on each pull request.
+CI runs these checks with Python 3.11 and 3.13 on every push to main and on each pull request.
 Tests use fake SDK clients, mock HTTP, and scripted model replies.
 They do not contact the fax service or a model provider.
 Type checking uses Python 3.12 because the installed NumPy stubs use Python 3.12 syntax.

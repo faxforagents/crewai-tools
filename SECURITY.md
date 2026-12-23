@@ -37,6 +37,6 @@ Keys look like `ffa_live_...` and `ffa_test_...`. A live API key spends your pre
   tools do not turn those on, so a crew reaches this code only if it enables memory or knowledge itself.
 - Pillow 13.0.0, GHSA-rr9w-vmjp-9cg9: a crash in `ImageMath`. Pillow comes in through `pdfplumber` under
   `crewai`, and nothing in the environment imports `ImageMath`.
-- On Python 3.10 the lockfile keeps filelock 4.1.0, soupsieve 2.10 and Pillow 12.3.0, which have older
-  advisories. Their fixed releases (filelock 4.3.0, soupsieve 3.0.2, Pillow 13.0.0) require Python 3.11.
-  This package still supports 3.10. On Python 3.11 and newer the fixed versions are installed.
+- Python 3.10 support ended on 23 Dec 2026. The fixed releases of filelock (4.3.0) and Pillow (13.0.0)
+  require Python 3.11. soupsieve 3.0.2 requires 3.11.5. The lock held older versions for older Pythons.
+  It now resolves for 3.11.5 to 3.13 only.
